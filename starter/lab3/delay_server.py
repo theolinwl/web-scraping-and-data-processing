@@ -35,5 +35,11 @@ async def catalog_page(page_number):
     raise HTTPException(status_code=404, detail='Страница каталога не найдена')
 
 
+@app.get('/robots.txt')
+async def robots_txt():
+    await asyncio.sleep(DELAY)
+    return FileResponse(SITE_DIR / 'robots.txt')
+
+
 if __name__ == '__main__':
     uvicorn.run('delay_server:app', host='127.0.0.1', port=8000, reload=True)
