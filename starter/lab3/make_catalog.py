@@ -218,7 +218,7 @@ def make_profile_page(org, rng):
             </p>
         </div>
 
-        <a href="/index.html">Вернуться в каталог</a>
+        <a href="/">Вернуться в каталог</a>
     </body>
     </html>
     """
