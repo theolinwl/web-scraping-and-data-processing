@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Импульс Сервис 05</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Импульс Сервис 05</h1>
@@ -13,20 +14,25 @@
         <p class="sector">Healthcare</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 75
-            </p>
+            <p class="reports-count">Количество публикаций: 103</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-08-05
+                Последний обзор: 2025-03-23
             </p>
 
-            <p class="description">
-                предоставляет медицинские и диагностические услуги
-            </p>
+            <p class="description">Оказывает услуги лабораторной диагностики</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     

@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Контур Технологии 44</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Контур Технологии 44</h1>
@@ -13,20 +14,25 @@
         <p class="sector">Manufacturing</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 114
-            </p>
+            <p class="reports-count">Количество публикаций: 108</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-10-26
+                Последний обзор: 2025-07-28
             </p>
 
-            <p class="description">
-                разрабатывает и производит производственные компоненты
-            </p>
+            <p class="description">Осуществляет выпуск комплектующих и технических изделий</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     

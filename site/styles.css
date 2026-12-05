@@ -1,0 +1,189 @@
+
+/* ===== Общие настройки ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6fa;
+    color: #263248;
+    line-height: 1.6;
+}
+
+h1 {
+    max-width: 1100px;
+    margin: 0 auto 30px;
+    font-size: 30px;
+    color: #1e293b;
+}
+
+/* ===== Каталог ===== */
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.org-card {
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30, 41, 59, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.org-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(30, 41, 59, 0.09);
+}
+
+.org-card h2 {
+    margin: 0 0 12px;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.sector {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #e8efff;
+    color: #3659a5;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.city-id {
+    margin: 12px 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ===== Ссылки и кнопки ===== */
+
+a {
+    color: #4263c7;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    color: #263f91;
+    text-decoration: underline;
+}
+
+.org-card a {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+/* ===== Пагинация ===== */
+
+nav {
+    max-width: 1100px;
+    margin: 30px auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+nav a {
+    padding: 10px 18px;
+    background: #ffffff;
+    border: 1px solid #dce3f0;
+    border-radius: 8px;
+}
+
+nav a:hover {
+    background: #eaf0ff;
+    text-decoration: none;
+}
+
+/* ===== Профиль организации ===== */
+
+.profile-details {
+    max-width: 760px;
+    margin: 0 auto 25px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30, 41, 59, 0.04);
+}
+
+.org-name {
+    margin-bottom: 12px;
+}
+
+.org-id {
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.profile-details p {
+    margin: 12px 0;
+}
+
+.reports-count {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.last-reviewed {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.description {
+    margin-top: 20px !important;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f5;
+}
+
+/* ===== Возврат в каталог ===== */
+
+#back-to-catalog {
+    display: block;
+    width: fit-content;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 11px 18px;
+    background: #4263c7;
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+#back-to-catalog:hover {
+    background: #304da5;
+    text-decoration: none;
+}
+
+/* ===== Адаптация под мобильные устройства ===== */
+
+@media (max-width: 600px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-details {
+        padding: 20px;
+    }
+}

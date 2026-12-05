@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Меридиан Системы 32</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Меридиан Системы 32</h1>
@@ -13,20 +14,25 @@
         <p class="sector">Finance</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 59
-            </p>
+            <p class="reports-count">Количество публикаций: 54</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-07-14
+                Последний обзор: 2025-10-04
             </p>
 
-            <p class="description">
-                оказывает услуги по финансовому анализу и планированию
-            </p>
+            <p class="description">Занимается разработкой решений для банковского сектора</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     

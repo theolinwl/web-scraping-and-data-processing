@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Квант Системы 31</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Квант Системы 31</h1>
@@ -13,20 +14,25 @@
         <p class="sector">IT</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 68
-            </p>
+            <p class="reports-count">Количество публикаций: 16</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-05-06
+                Последний обзор: 2025-10-09
             </p>
 
-            <p class="description">
-                предоставляет услуги по разработке корпоративных информационных систем
-            </p>
+            <p class="description">Предоставляет услуги в области информационной безопасности</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     

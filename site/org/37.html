@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Терра Логистик 37</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Терра Логистик 37</h1>
@@ -13,20 +14,25 @@
         <p class="sector">Education</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 51
-            </p>
+            <p class="reports-count">Количество публикаций: 85</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-05-18
+                Последний обзор: 2025-10-04
             </p>
 
-            <p class="description">
-                предоставляет образовательные и учебные программы
-            </p>
+            <p class="description">Развивает дистанционные форматы обучения</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     

@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Прогресс Логистик 18</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Прогресс Логистик 18</h1>
@@ -13,20 +14,25 @@
         <p class="sector">Construction</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 68
-            </p>
+            <p class="reports-count">Количество публикаций: 63</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-03-05
+                Последний обзор: 2025-11-26
             </p>
 
-            <p class="description">
-                занимается реконструкцией и ремонтом объектов
-            </p>
+            <p class="description">Выполняет строительно-монтажные работы</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     

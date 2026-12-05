@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Орбита Проект 33</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Орбита Проект 33</h1>
@@ -13,20 +14,25 @@
         <p class="sector">Retail</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 118
-            </p>
+            <p class="reports-count">Количество публикаций: 51</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-11-24
+                Последний обзор: 2025-11-29
             </p>
 
-            <p class="description">
-                развивает многоканальные модели взаимодействия с покупателями
-            </p>
+            <p class="description">Развивает многоканальные модели взаимодействия с покупателями</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     

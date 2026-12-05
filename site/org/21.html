@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Север Групп 21</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Север Групп 21</h1>
@@ -13,20 +14,25 @@
         <p class="sector">IT</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 113
-            </p>
+            <p class="reports-count">Количество публикаций: 110</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-07-05
+                Последний обзор: 2025-11-18
             </p>
 
-            <p class="description">
-                предоставляет услуги в области информационной безопасности
-            </p>
+            <p class="description">Разрабатывает инструменты анализа и обработки данных</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     

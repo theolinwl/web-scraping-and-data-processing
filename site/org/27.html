@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Вектор Трейд 27</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Вектор Трейд 27</h1>
@@ -13,20 +14,25 @@
         <p class="sector">Education</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 81
-            </p>
+            <p class="reports-count">Количество публикаций: 19</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-07-06
+                Последний обзор: 2025-03-24
             </p>
 
-            <p class="description">
-                разрабатывает цифровые образовательные продукты
-            </p>
+            <p class="description">Развивает дистанционные форматы обучения</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     

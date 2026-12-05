@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Юнион Решения 40</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Юнион Решения 40</h1>
@@ -13,20 +14,25 @@
         <p class="sector">Agriculture</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 50
-            </p>
+            <p class="reports-count">Количество публикаций: 82</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-11-26
+                Последний обзор: 2025-07-26
             </p>
 
-            <p class="description">
-                развивает технологии сельскохозяйственного производства
-            </p>
+            <p class="description">Занимается выращиванием сельскохозяйственных культур</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     

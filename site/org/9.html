@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Пульс Плюс 09</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Пульс Плюс 09</h1>
@@ -13,20 +14,25 @@
         <p class="sector">Telecom</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 91
-            </p>
+            <p class="reports-count">Количество публикаций: 79</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-11-29
+                Последний обзор: 2025-07-05
             </p>
 
-            <p class="description">
-                разрабатывает решения для корпоративных коммуникаций
-            </p>
+            <p class="description">Предоставляет услуги мобильной связи</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     

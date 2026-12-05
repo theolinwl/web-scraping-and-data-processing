@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Восток Трейд 47</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
         <h1 class="org-name">Восток Трейд 47</h1>
@@ -13,20 +14,25 @@
         <p class="sector">Education</p>
 
         <div class="profile-details">
-            <p class="reports-count">
-                Количество публикаций: 96
-            </p>
+            <p class="reports-count">Количество публикаций: 62</p>
 
             <p class="last-reviewed">
-                Последний обзор: 2025-01-25
+                Последний обзор: 2025-06-01
             </p>
 
-            <p class="description">
-                предоставляет образовательные и учебные программы
-            </p>
+            <p class="description">Предоставляет образовательные и учебные программы</p>
         </div>
 
-        <a href="/">Вернуться в каталог</a>
+        <a id="back-to-catalog" href="/index.html">Вернуться в каталог</a>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get('from');
+
+            if (source && /^(index|page\d+)\.html$/.test(source)) {
+                document.getElementById('back-to-catalog').href = '/' + source;
+            }
+        </script>
     </body>
     </html>
     
