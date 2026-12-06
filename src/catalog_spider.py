@@ -6,12 +6,15 @@ from pathlib import Path
 import csv
 
 
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+
+
 class CatalogSpider(scrapy.Spider):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.seen_ids = set()
         self.errors = []
-    
+
     name = 'catalog'
 
     start_urls = ['http://127.0.0.1:8000/']
@@ -22,9 +25,10 @@ class CatalogSpider(scrapy.Spider):
         'DOWNLOAD_DELAY': 0.25,
         'AUTOTHROTTLE_ENABLED': True,
         'FEEDS': {
-            'data/raw/catalog_scrapy.jsonl': {
+            PROJECT_DIR / 'data/raw/catalog_scrapy.jsonl': {
                 'format': 'jsonlines',
-                'encoding': 'utf-8'
+                'encoding': 'utf-8',
+                'overwrite': True
             }
         }
     }
@@ -46,11 +50,14 @@ class CatalogSpider(scrapy.Spider):
                     'url': org['source_url'],
                     'error_type': 'DuplicateRecord',
                     'status_code': None,
-                    'message': f"Повторная карточка организации с ID {org['org_id']}",
+                    'message': (
+                        f"Повторная карточка организации с ID {org['org_id']}"
+                    ),
                     'timestamp': datetime.now(timezone.utc).isoformat()
                 })
-            else:
-                self.seen_ids.add(org['org_id'])
+                continue
+
+            self.seen_ids.add(org['org_id'])
 
             yield response.follow(
                 org['source_url'],
@@ -62,7 +69,11 @@ class CatalogSpider(scrapy.Spider):
         next_page = response.css('a.next[rel="next"]::attr(href)').get()
 
         if next_page:
-            yield response.follow(next_page, callback=self.parse)
+            yield response.follow(
+                next_page,
+                callback=self.parse,
+                errback=self.errback
+            )
 
     def parse_detail(self, response, org):
         org.update({
@@ -123,7 +134,7 @@ class CatalogSpider(scrapy.Spider):
             yield org
 
     def closed(self, reason):
-        output_path = Path('results/scraping_errors_scrapy.csv')
+        output_path = PROJECT_DIR / 'results/scraping_errors_scrapy.csv'
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
         with open(output_path, 'w', newline='', encoding='utf-8-sig') as file:

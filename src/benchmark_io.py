@@ -1,8 +1,7 @@
 import requests
-import time
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
-import statistics
+from utils import run_experiment, check_same_results, summarize_runs
 
 
 def fetch_page(url):
@@ -13,7 +12,7 @@ def fetch_page(url):
             'url': url,
             'status': 'success' if response.status_code == 200 else 'error',
             'status_code': response.status_code,
-            'content': response.text
+            'content': response.content
         }
 
     except requests.RequestException as error:
@@ -40,104 +39,53 @@ def run_threads_4(urls):
         return list(executor.map(fetch_page, urls))
 
 
-def measure_run(func, urls):
-    start = time.perf_counter()
-
-    results = func(urls)
-
-    elapsed = time.perf_counter() - start
-
-    successful = sum(
-        result['status'] == 'success'
-        for result in results
-    )
-
-    errors = len(results) - successful
-
-    return {
-        'time': elapsed,
-        'successful': successful,
-        'errors': errors,
-        'results': results
-    }
+MODES = {
+    'Sequential': run_sequential,
+    'Threads_2': run_threads_2,
+    'Threads_4': run_threads_4
+}
 
 
 def experiment(urls):
-    modes = {
-        'Sequential': run_sequential,
-        'Threads_2': run_threads_2,
-        'Threads_4': run_threads_4
-    }
-
-    experiment_results = {}
-
-    for mode_name, func in modes.items():
-        runs = []
-
-        print(f'\nРежим: {mode_name}')
-
-        for run_number in range(1, 4):
-            result = measure_run(func, urls)
-            runs.append(result)
-
-            print(
-                f'Запуск {run_number}: '
-                f'{result["time"]:.3f} сек., '
-                f'успешно: {result["successful"]}, '
-                f'ошибок: {result["errors"]}'
-            )
-
-        experiment_results[mode_name] = runs
-
-    return experiment_results
+    return run_experiment(MODES, urls)
 
 
-def get_result_signature(results):
-    return {
-        result['url']: (
-            result['status_code'],
-            result['content']
-        )
-        for result in results
-    }
-
-
-def check_data_comparability(experiment_results):
-    reference = get_result_signature(
-        experiment_results['Sequential'][0]['results']
+def check_data_comparability(res):
+    check_same_results(
+        res,
+        lambda results: {
+            r['url']: (r['status_code'], r['content']) for r in results
+        }
     )
 
-    for mode_name, runs in experiment_results.items():
-        for run_number, run in enumerate(runs, start=1):
-            current = get_result_signature(run['results'])
 
-            assert current == reference, (
-                f'Результаты отличаются: {mode_name}, запуск {run_number}'
-            )
-
-    print('\nВсе запуски получили одинаковые результаты.')
+def calculate_median_speedup(res):
+    def counts(runs):
+        ok = sum(r['status'] == 'success' for r in runs[0]['results'])
+        return {'successful_pages': ok, 'errors': len(runs[0]['results']) - ok}
+    return summarize_runs(res, extra=counts)
 
 
-def calculate_median_speedup(experiment_results):
-    sequential_median = statistics.median(
-        run['time'] for run in experiment_results['Sequential']
+def main():
+    df = pd.read_csv('./data/processed/catalog_clean.csv')
+    urls = (
+        df['source_url']
+        .dropna()
+        .drop_duplicates()
+        .tolist()
     )
+    # Запуск эксперимента
+    experiment_results = experiment(urls)
 
-    summary = []
+    # Проверка совпадения результатов
+    check_data_comparability(experiment_results)
 
-    for mode_name, runs in experiment_results.items():
-        median_time = statistics.median(
-            run['time'] for run in runs
-        )
+    # Формирование итоговой таблицы
+    df_io = calculate_median_speedup(experiment_results)
 
-        summary.append({
-            'mode': mode_name,
-            'median_time_sec': median_time,
-            'successful_pages': runs[0]['successful'],
-            'errors': runs[0]['errors'],
-            'speedup': sequential_median / median_time
-        })
+    print('\nИтоговые результаты:')
+    print(df_io.round(3).to_string(index=False))
 
-    df_experiment = pd.DataFrame(summary)
 
-    return df_experiment
+if __name__ == '__main__':
+    main()

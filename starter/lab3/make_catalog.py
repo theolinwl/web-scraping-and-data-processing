@@ -44,7 +44,7 @@ def create_catalog_page(orgs, page_number, total_pages):
         duplicate_org = orgs[orgs['org_id'] == 9]
         if not duplicate_org.empty:
             cards += create_card(duplicate_org.iloc[0], 'index.html')
-    
+
     next_page = ''
 
     if page_number < total_pages:
@@ -102,7 +102,9 @@ def generate_catalog(df, output_path, page_size=20):
 
         catalog_html = create_catalog_page(orgs_page, page_number, total_pages)
 
-        filename = "index.html" if page_number == 1 else f"page{page_number}.html"
+        filename = (
+            "index.html" if page_number == 1 else f"page{page_number}.html"
+        )
         with open(output_path / filename, 'w', encoding='utf-8') as f:
             f.write(catalog_html)
 
@@ -112,7 +114,10 @@ def generate_catalog(df, output_path, page_size=20):
 descriptions_by_sector = {
     "IT": [
         "Разрабатывает программное обеспечение и цифровые продукты",
-        "Предоставляет услуги по разработке корпоративных информационных систем",
+        (
+            "Предоставляет услуги по разработке корпоративных "
+            "информационных систем"
+        ),
         "Занимается внедрением облачных решений и автоматизацией бизнеса",
         "Разрабатывает инструменты анализа и обработки данных",
         "Предоставляет услуги в области информационной безопасности"
@@ -204,8 +209,10 @@ def generate_profile_data(org, rng):
         )
 
     last_reviewed = (
-        '31-13-2024' if rng.random() < 0.05
-        else (date(2025, 1, 1) + timedelta(days=rng.randint(0, 364))).isoformat()
+        '31-13-2024'
+        if rng.random() < 0.05
+        else
+        (date(2025, 1, 1) + timedelta(days=rng.randint(0, 364))).isoformat()
     )
 
     description = (
@@ -214,7 +221,6 @@ def generate_profile_data(org, rng):
     )
 
     return reports_count, last_reviewed, description
-
 
 
 def check_defects(df):
@@ -276,7 +282,6 @@ def check_defects(df):
     print(f'\nВсего обнаружено дефектов: {len(defects)}')
 
 
-
 def make_profile_page(org, rng):
     org_id = int(org['org_id'])
     reports_count, last_reviewed, description = (
@@ -326,7 +331,7 @@ def make_profile_page(org, rng):
             const params = new URLSearchParams(window.location.search);
             const source = params.get('from');
 
-            if (source && /^(index|page\d+)\.html$/.test(source)) {{
+            if (source && /^(index|page\\d+)\\.html$/.test(source)) {{
                 document.getElementById('back-to-catalog').href = '/' + source;
             }}
         </script>
@@ -359,6 +364,14 @@ def generate_profile_pages(df, output_path):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--input', default='starter/data/organizations.csv')
+    parser.add_argument('--out', default='site')
+    args = parser.parse_args()
+
+    df = load_organizations(Path(args.input))
+    output_dir = make_output_directories(args.out)
+
     df = load_organizations(Path("starter") / "data" / "organizations.csv")
     output_dir = make_output_directories("site")
 

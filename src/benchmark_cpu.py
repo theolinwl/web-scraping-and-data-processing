@@ -1,10 +1,9 @@
 import re
-import time
-import statistics
 import pandas as pd
 from collections import Counter
 from multiprocessing import Pool
 from concurrent.futures import ProcessPoolExecutor
+from utils import run_experiment, check_same_results, summarize_runs
 
 
 def analyze_text(text):
@@ -34,78 +33,31 @@ def run_process_executor(texts):
         return list(executor.map(analyze_text, texts))
 
 
-def measure_run(func, texts):
-    start = time.perf_counter()
-    results = func(texts)
-    elapsed = time.perf_counter() - start
-
-    return {
-        'time': elapsed,
-        'results': results
-    }
+MODES = {
+    'Sequential': run_sequential,
+    'Multiprocessing_Pool': run_pool,
+    'ProcessPoolExecutor': run_process_executor
+}
 
 
-def run_experiment(texts, repeats=3):
-    modes = {
-        'Sequential': run_sequential,
-        'Multiprocessing_Pool': run_pool,
-        'ProcessPoolExecutor': run_process_executor
-    }
-
-    experiment_results = {}
-
-    for mode_name, func in modes.items():
-        runs = []
-
-        print(f'\nРежим: {mode_name}')
-
-        for run_number in range(1, repeats + 1):
-            result = measure_run(func, texts)
-            runs.append(result)
-
-            print(
-                f'Запуск {run_number}: '
-                f'{result["time"]:.3f} сек.'
-            )
-
-        experiment_results[mode_name] = runs
-
-    return experiment_results
+def compare_results(res):
+    check_same_results(res)
 
 
-def compare_results(experiment_results):
-    reference = experiment_results['Sequential'][0]['results']
-
-    for mode_name, runs in experiment_results.items():
-        for run_number, run in enumerate(runs, start=1):
-            assert run['results'] == reference, (
-                f'Результаты отличаются: {mode_name}, '
-                f'запуск {run_number}'
-            )
-
-    print('\nРезультаты всех режимов совпадают.')
+def create_summary(res):
+    return summarize_runs(res)
 
 
-def create_summary(experiment_results):
-    sequential_median = statistics.median(
-        run['time']
-        for run in experiment_results['Sequential']
-    )
+def experiment(texts):
+    return run_experiment(MODES, texts)
 
-    summary = []
 
-    for mode_name, runs in experiment_results.items():
-        median_time = statistics.median(
-            run['time'] for run in runs
-        )
-
-        summary.append({
-            'mode': mode_name,
-            'median_time_sec': median_time,
-            'speedup': sequential_median / median_time
-        })
-
-    return pd.DataFrame(summary)
+def prepare_texts(csv_path, fragments_count=200, repeat_factor=100):
+    df = pd.read_csv(csv_path)
+    descriptions = df['description'].dropna().astype(str).str.strip()
+    descriptions = descriptions[descriptions != ''].drop_duplicates().tolist()
+    return [(descriptions[i % len(descriptions)] + ' ') * repeat_factor
+            for i in range(fragments_count)]
 
 
 if __name__ == '__main__':
@@ -120,7 +72,7 @@ if __name__ == '__main__':
     print('Размер первого фрагмента:', len(texts[0]), 'символов')
 
     # Запуск эксперимента
-    experiment_results = run_experiment(texts, repeats=3)
+    experiment_results = experiment(texts)
 
     # Проверка совпадения результатов
     compare_results(experiment_results)

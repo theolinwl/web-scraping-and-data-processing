@@ -3,6 +3,7 @@ from pathlib import Path
 from fastapi.responses import FileResponse
 import asyncio
 import uvicorn
+import argparse
 
 
 app = FastAPI()
@@ -48,4 +49,12 @@ async def styles_css():
 
 
 if __name__ == '__main__':
-    uvicorn.run('delay_server:app', host='127.0.0.1', port=8000, reload=True)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--dir', default=str(SITE_DIR))
+    parser.add_argument('--port', type=int, default=8000)
+    parser.add_argument('--delay', type=float, default=0.12)
+    args = parser.parse_args()
+
+    SITE_DIR = Path(args.dir).resolve()
+    DELAY = args.delay
+    uvicorn.run(app, host='127.0.0.1', port=args.port)
