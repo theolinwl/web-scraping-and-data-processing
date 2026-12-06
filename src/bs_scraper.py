@@ -3,7 +3,6 @@ from bs4 import BeautifulSoup
 from requests.exceptions import RequestException
 from urllib.parse import urljoin
 from datetime import datetime, timezone
-from pathlib import Path
 import pandas as pd
 from utils import RAW_DIR, RESULTS_DIR
 
@@ -170,7 +169,8 @@ def save_errors(errors):
 
     errors_df.to_csv(
         RESULTS_DIR / 'scraping_errors.csv',
-        index=False
+        index=False,
+        encoding='utf-8-sig'
     )
 
 
