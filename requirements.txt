@@ -1,0 +1,9 @@
+pandas
+requests
+beautifulsoup4
+scrapy
+fastapi
+uvicorn
+matplotlib
+jupyter
+ipykernel
