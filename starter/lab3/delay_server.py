@@ -51,7 +51,7 @@ async def styles_css():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--dir', default=str(SITE_DIR))
-    parser.add_argument('--port', type=int, default=8000)
+    parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--delay', type=float, default=0.12)
     args = parser.parse_args()
 

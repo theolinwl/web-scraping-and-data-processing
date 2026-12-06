@@ -3,7 +3,9 @@ import pandas as pd
 from collections import Counter
 from multiprocessing import Pool
 from concurrent.futures import ProcessPoolExecutor
-from utils import run_experiment, check_same_results, summarize_runs
+from utils import (
+    run_experiment, check_same_results, summarize_runs, PROCESSED_DIR
+)
 
 
 def analyze_text(text):
@@ -60,10 +62,10 @@ def prepare_texts(csv_path, fragments_count=200, repeat_factor=100):
             for i in range(fragments_count)]
 
 
-if __name__ == '__main__':
+def main():
     # Подготовка текстов из сохранённого датасета
     texts = prepare_texts(
-        'data/processed/catalog_clean.csv',
+        PROCESSED_DIR / 'catalog_clean.csv',
         fragments_count=200,
         repeat_factor=100
     )
@@ -82,3 +84,7 @@ if __name__ == '__main__':
 
     print('\nИтоговые результаты:')
     print(df_cpu.round(3).to_string(index=False))
+
+
+if __name__ == '__main__':
+    main()

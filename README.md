@@ -63,7 +63,7 @@ python starter/lab3/make_catalog.py
 python starter/lab3/delay_server.py
 ```
 
-Проверка: <http://127.0.0.1:8000/index.html> и <http://127.0.0.1:8000/robots.txt>.
+Проверка: <http://127.0.0.1:8765/index.html> и <http://127.0.0.1:8765/robots.txt>.
 
 **3. Scrapy-скрапер** (терминал 2):
 

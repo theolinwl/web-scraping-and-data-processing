@@ -1,9 +1,8 @@
-pandas
-requests
-beautifulsoup4
-scrapy
-fastapi
-uvicorn
-matplotlib
-jupyter
-ipykernel
+beautifulsoup4==4.15.0
+fastapi==0.165.2
+ipykernel==7.4.0
+matplotlib==3.11.2
+pandas==3.1.2
+requests==2.34.2
+Scrapy==2.20.0
+uvicorn==0.55.0

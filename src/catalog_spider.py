@@ -17,7 +17,7 @@ class CatalogSpider(scrapy.Spider):
 
     name = 'catalog'
 
-    start_urls = ['http://127.0.0.1:8000/']
+    start_urls = ['http://127.0.0.1:8765/']
 
     custom_settings = {
         'ROBOTSTXT_OBEY': True,

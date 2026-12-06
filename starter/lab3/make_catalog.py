@@ -369,9 +369,6 @@ if __name__ == "__main__":
     parser.add_argument('--out', default='site')
     args = parser.parse_args()
 
-    df = load_organizations(Path(args.input))
-    output_dir = make_output_directories(args.out)
-
     df = load_organizations(Path("starter") / "data" / "organizations.csv")
     output_dir = make_output_directories("site")
 

@@ -1,7 +1,9 @@
 import requests
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
-from utils import run_experiment, check_same_results, summarize_runs
+from utils import (
+    run_experiment, check_same_results, summarize_runs, PROCESSED_DIR
+)
 
 
 def fetch_page(url):
@@ -67,7 +69,7 @@ def calculate_median_speedup(res):
 
 
 def main():
-    df = pd.read_csv('./data/processed/catalog_clean.csv')
+    df = pd.read_csv(PROCESSED_DIR / 'catalog_clean.csv')
     urls = (
         df['source_url']
         .dropna()

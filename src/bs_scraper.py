@@ -5,7 +5,7 @@ from urllib.parse import urljoin
 from datetime import datetime, timezone
 from pathlib import Path
 import pandas as pd
-from utils import RAW_DIR
+from utils import RAW_DIR, RESULTS_DIR
 
 
 # Этап А
@@ -157,10 +157,6 @@ def find_duplicates(all_orgs):
 
 
 def save_errors(errors):
-    project_dir = Path(__file__).resolve().parents[1]
-    results_dir = project_dir / 'results'
-    results_dir.mkdir(exist_ok=True)
-
     errors_df = pd.DataFrame(
         errors,
         columns=[
@@ -173,7 +169,7 @@ def save_errors(errors):
     )
 
     errors_df.to_csv(
-        results_dir / 'scraping_errors.csv',
+        RESULTS_DIR / 'scraping_errors.csv',
         index=False
     )
 

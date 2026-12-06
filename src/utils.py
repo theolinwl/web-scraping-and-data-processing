@@ -47,7 +47,7 @@ def save_quality_issues(issues):
     )
 
 
-def normalise_org(org, issues=None):
+def normalize_org(org, issues=None):
     original_id = org.get('org_id')
     org['org_id'] = pd.to_numeric(org.get('org_id'), errors='coerce')
 
@@ -144,17 +144,26 @@ def normalise_org(org, issues=None):
         org['description'] = str(description).strip()
 
     # URL и время получения
-    org['source_url'] = org.pop('profile_url', None)
-    org['scraped_at'] = datetime.now(timezone.utc).isoformat()
+    source_url = org.get('source_url')
+    if pd.isna(source_url):
+        source_url = org.get('profile_url')
+    org['source_url'] = source_url
+    org.pop('profile_url', None)
+
+    scraped_at = org.get('scraped_at')
+    org['scraped_at'] = (
+        scraped_at if pd.notna(scraped_at)
+        else datetime.now(timezone.utc).isoformat()
+    )
 
     return org
 
 
-def normalize_dataset(df, issues):
+def normalize_dataset(df, issues=None):
     records = []
 
     for org in df.to_dict(orient='records'):
-        normalized = normalise_org(org, issues)
+        normalized = normalize_org(org, issues)
 
         if normalized is not None:
             records.append(normalized)
