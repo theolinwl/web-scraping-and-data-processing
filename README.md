@@ -75,7 +75,7 @@ scrapy runspider src/catalog_spider.py -O data/raw/catalog_scrapy.jsonl
 `results/scraping_errors_scrapy.csv`. Спайдер нужно запускать отдельным процессом, а не из ноутбука
 (реактор Twisted нельзя перезапустить внутри Jupyter).
 
-**3. Полный цикл с BeautifulSoup** (терминал 2):
+**3. Полный цикл с BeautifulSoup и Scrapy** (терминал 2):
 
 ```bash
 python run_all.py
